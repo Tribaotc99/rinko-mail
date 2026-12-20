@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rinko Mail — Local email routing for developers</title>
+  <meta name="description" content="Rinko Mail is an open-source developer toolkit for testing catch-all routing, OTP emails, webhooks, and delivery logs locally.">
+  <style>
+    :root{--bg:#08111f;--panel:#101c31;--text:#eaf2ff;--muted:#9db0cc;--accent:#5eead4;--accent2:#818cf8;--line:#22314d}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:var(--accent)}
+    .wrap{max-width:1080px;margin:auto;padding:0 24px}
+    header{position:sticky;top:0;background:rgba(8,17,31,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+    nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .brand{font-weight:800;letter-spacing:-.02em;font-size:19px}
+    .brand span{color:var(--accent)}
+    nav .links{display:flex;gap:22px;font-size:14px}
+    nav .links a{color:var(--muted);text-decoration:none}
+    nav .links a:hover{color:var(--text)}
+    .hero{padding:90px 0 70px;background:radial-gradient(ellipse at 15% 0%,rgba(94,234,212,.12),transparent 48%),radial-gradient(ellipse at 90% 20%,rgba(129,140,248,.16),transparent 45%)}
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.04em;margin:16px 0}
+    h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
+    .lead{font-size:19px;color:var(--muted);max-width:660px;margin:0 0 30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:650;font-size:14px}
+    .btn.primary{background:var(--accent);color:#04201d}
+    .btn.ghost{border:1px solid var(--line);color:var(--text)}
+    .terminal{margin-top:44px;background:#050b14;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+    .term-head{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0a1424}
+    .dot{width:10px;height:10px;border-radius:50%;background:#334155}
+    .dot:nth-child(1){background:#f87171}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#4ade80}
+    pre{margin:0;padding:20px;overflow:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c7d6ee}
+    .prompt{color:var(--accent)}
+    section{padding:70px 0;border-top:1px solid var(--line)}
+    h2{font-size:32px;letter-spacing:-.03em;margin:0 0 12px}
+    .section-intro{color:var(--muted);max-width:680px;margin:0 0 32px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+    .card h3{margin:0 0 8px;font-size:17px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(94,234,212,.12);color:var(--accent);font-weight:800;font-size:13px;margin-bottom:14px}
+    .steps{display:grid;gap:14px;counter-reset:step}
+    .step{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+    .step b{display:block;margin-bottom:4px}
+    .step span{color:var(--muted);font-size:14px}
+    .step .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#05201c;font-weight:800;font-size:13px}
+    table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+    th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+    th{color:var(--muted);font-weight:600;background:#0c182c}
+    tr:last-child td{border-bottom:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:#a5f3e8}
+    footer{padding:40px 0 55px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+    .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:720px){nav .links{display:none}.hero{padding:65px 0 50px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <div class="brand">rinko<span>.</span>mail</div>
+    <div class="links"><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#docs">Docs</a><a href="https://github.com/Tribaotc99/rinko-mail">GitHub</a></div>
+  </nav></div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Open-source developer toolkit</div>
+      <h1>Email routing for<br><em>local development.</em></h1>
+      <p class="lead">Rinko Mail is a small, self-documenting toolkit for testing catch-all email routing, OTP delivery, webhook forwarding, and inbox inspection while building software.</p>
+      <div class="actions">
+        <a class="btn primary" href="#docs">Read the guide</a>
+        <a class="btn ghost" href="https://github.com/Tribaotc99/rinko-mail">View source</a>
+      </div>
+      <div class="terminal">
+        <div class="term-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+        <pre><span class="prompt">$</span> rinko route add dev.example.test --catch-all --to inbox
+<span class="prompt">$</span> rinko send --to qa+signup@dev.example.test --subject "Verify your email"
+<span class="prompt">$</span> rinko inbox watch --extract otp
+→ captured: 482913  (delivery 1.2s · SPF pass · DKIM pass)
+<span class="prompt">$</span> rinko logs --last 1
+✓ delivered to local sink · webhook 200 · message archived</pre>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for realistic email tests</h2>
+      <p class="section-intro">Signup and verification flows are hard to test when every address needs manual setup. Rinko Mail keeps a predictable, local-first workflow for developers and QA engineers.</p>
+      <div class="grid">
+        <div class="card"><div class="num">01</div><h3>Catch-all routing</h3><p>Route every address on a development domain to one inbox and inspect exactly what your application sends.</p></div>
+        <div class="card"><div class="num">02</div><h3>OTP extraction</h3><p>Watch incoming messages and pull confirmation codes from plain text, HTML, or headers for automated tests.</p></div>
+        <div class="card"><div class="num">03</div><h3>Webhook sink</h3><p>Forward parsed messages to a local HTTP endpoint and replay requests to debug retries and idempotency.</p></div>
+        <div class="card"><div class="num">04</div><h3>Delivery logs</h3><p>Follow MX, SPF, DKIM, and delivery events in one timeline so configuration problems are easy to spot.</p></div>
+        <div class="card"><div class="num">05</div><h3>Reproducible fixtures</h3><p>Save message fixtures as JSON and reuse them in integration tests without depending on a live mailbox.</p></div>
+        <div class="card"><div class="num">06</div><h3>Minimal config</h3><p>A single TOML file describes routes, webhooks, and retention. No dashboard, no credentials, no vendor lock-in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap">
+      <h2>From signup form to inbox in three steps</h2>
+      <p class="section-intro">The project is deliberately small: point a test domain at the forwarder, add one catch-all rule, and watch the local inbox while running your app.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><b>Route a development domain</b><span>Add MX records for your test domain and forward unmatched recipients to a sink address you already control.</span></div></div>
+        <div class="step"><div class="n">2</div><div><b>Run the local watcher</b><span>The watcher polls the sink, extracts verification codes, and emits structured JSON events for your test runner.</span></div></div>
+        <div class="step"><div class="n">3</div><div><b>Assert and replay</b><span>Use the saved fixtures and delivery log to verify behaviour locally, in CI, and after configuration changes.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <h2>Quick configuration</h2>
+      <p class="section-intro">A minimal routing setup for a local test domain. See the repository for the complete reference and examples.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>Value</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>route</code></td><td><code>dev.example.test</code></td><td>Domain used by test signups</td></tr>
+          <tr><td><code>catch_all</code></td><td><code>true</code></td><td>Accept every local part without pre-registering addresses</td></tr>
+          <tr><td><code>forward_to</code></td><td><code>sink@example.test</code></td><td>Inbox read by the local watcher</td></tr>
+          <tr><td><code>extract</code></td><td><code>otp</code></td><td>Pull 6-digit verification codes into JSON events</td></tr>
+          <tr><td><code>retention</code></td><td><code>7d</code></td><td>Delete fixtures and logs after the test window</td></tr>
+        </tbody>
+      </table>
+      <pre style="margin-top:22px"><span class="prompt"># config.toml</span>
+[route]
+domain = "dev.example.test"
+catch_all = true
+forward_to = "sink@example.test"
+
+[watch]
+extract = ["otp", "links"]
+webhook = "http://127.0.0.1:8787/email"
+
+[retention]
+days = 7</pre>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>Rinko Mail — an independent, non-commercial open-source project for software developers.</div>
+    <div><a href="https://github.com/Tribaotc99/rinko-mail">github.com/Tribaotc99/rinko-mail</a></div>
+  </div>
+</footer>
+</body>
+</html>
